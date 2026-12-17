@@ -5,7 +5,7 @@ import { frame } from './frame.js';
 
 export default function create() {
   const canvas = h('canvas', { style: { height: '300px' }, role: 'img', 'aria-label': 'Νετρόνιο συλλαμβάνεται από βόριο-10 και παράγει α και λίθιο' });
-  const readout = h('div', { class: 'readout', 'aria-live': 'polite' }, 'Πάτα «Στείλε νετρόνιο». Ένα αργό (θερμικό) νετρόνιο πλησιάζει ένα άτομο ¹⁰B μέσα σε ένα τσιπ.');
+  const readout = h('div', { class: 'readout', 'aria-live': 'polite' }, 'Επιλέξτε «Αποστολή νετρονίου»: ένα θερμικό νετρόνιο πλησιάζει έναν πυρήνα ¹⁰B μέσα σε ένα ολοκληρωμένο κύκλωμα.');
   let phase = 'idle', t0 = 0, now = 0, bit = 0;
   const fire = () => { phase = 'in'; t0 = now; bit = 0; readout.innerHTML = 'Το νετρόνιο πλησιάζει…'; };
 
@@ -33,7 +33,7 @@ export default function create() {
       const nx = 40 + (bx - 40 - 28) * k, ny = by - 90 + 90 * k;
       c.fillStyle = '#e9eff7'; c.beginPath(); c.arc(nx, ny, 8, 0, 7); c.fill();
       c.fillStyle = '#9aaabd'; c.font = '500 10px "IBM Plex Mono"'; c.fillText('n', nx, ny - 14);
-      if (k >= 1) { phase = 'split'; t0 = t; readout.innerHTML = '<span class="big">Σύλληψη νετρονίου</span>Το ¹⁰B έχει μεγάλη διατομή σύλληψης θερμικών νετρονίων: ακόμη και ένα πολύ αργό νετρόνιο μπορεί να «καταποθεί».'; }
+      if (k >= 1) { phase = 'split'; t0 = t; readout.innerHTML = '<span class="big">Σύλληψη νετρονίου</span>Το ¹⁰B έχει μεγάλη διατομή σύλληψης θερμικών νετρονίων, οπότε ακόμη και ένα πολύ αργό νετρόνιο μπορεί να απορροφηθεί.'; }
     }
     if (phase === 'split' || phase === 'done') {
       const k = Math.min(1, el / 1.2);
@@ -47,7 +47,7 @@ export default function create() {
       c.fillStyle = '#fff'; c.font = '600 11px "IBM Plex Mono"'; c.fillText('α', ax, ay + 4); c.fillText('⁷Li', lx, ly + 4);
       if (k >= 1 && phase === 'split') {
         phase = 'done'; bit = 1;
-        readout.innerHTML = '<span class="big">Ήπιο σφάλμα (soft error)</span>Η αντίδραση ¹⁰B + n → ⁷Li + α (+ γ) παράγει δύο έντονα ιονίζοντα φορτισμένα σωματίδια μέσα στο ίδιο το τσιπ. Αν εναποθέσουν αρκετό φορτίο σε ευαίσθητο κόμβο, ένα bit αντιστρέφεται από 0 σε 1 ή αντίστροφα.';
+        readout.innerHTML = '<span class="big">Ήπιο σφάλμα (soft error)</span>Η αντίδραση ¹⁰B + n → ⁷Li + α (+ γ) παράγει δύο ισχυρά ιονίζοντα φορτισμένα σωματίδια μέσα στο ίδιο το κύκλωμα. Αν εναποθέσουν αρκετό φορτίο σε έναν ευαίσθητο κόμβο, η τιμή ενός bit αλλάζει από 0 σε 1 ή αντίστροφα.';
       }
     }
     // Bit
@@ -60,7 +60,7 @@ export default function create() {
     h('div', null, h('div', { class: 'row', style: { justifyContent: 'space-between', fontSize: '13px', color: 'var(--mute)', fontFamily: 'var(--font-mono)' } }, h('span', null, '¹⁰B σε φυσικό βόριο'), h('span', null, '≈ 20%')), h('div', { class: 'bar' }, h('i', { style: { '--w': '20%', '--c': 'var(--bad)' } }))),
     h('div', null, h('div', { class: 'row', style: { justifyContent: 'space-between', fontSize: '13px', color: 'var(--mute)', fontFamily: 'var(--font-mono)' } }, h('span', null, '¹¹B σε φυσικό βόριο'), h('span', null, '≈ 80%')), h('div', { class: 'bar' }, h('i', { style: { '--w': '80%', '--c': 'var(--ok)' } }))));
 
-  return frame({ title: 'Πώς ένα νετρόνιο αναποδογυρίζει ένα bit', key: 'Προσομοίωση',
-    caption: 'Σχηματική εικόνα. Οι αποστάσεις και τα μεγέθη δεν είναι υπό κλίμακα. Το φυσικό βόριο περιέχει δύο ισότοπα: το ¹¹B είναι σταθερό ως προς τα νετρόνια, ενώ το ¹⁰B έχει πολύ μεγάλη διατομή σύλληψης θερμικών νετρονίων.' },
-    canvas, bars, h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: fire }, 'Στείλε νετρόνιο')), readout);
+  return frame({ title: 'Αλλαγή bit από θερμικό νετρόνιο', key: 'Προσομοίωση',
+    caption: 'Σχηματική απεικόνιση, όχι υπό κλίμακα. Το φυσικό βόριο αποτελείται από δύο ισότοπα: το ¹¹B πρακτικά δεν αντιδρά με θερμικά νετρόνια, ενώ το ¹⁰B έχει πολύ μεγάλη διατομή σύλληψης.' },
+    canvas, bars, h('div', { class: 'row' }, h('button', { class: 'btn', type: 'button', onclick: fire }, 'Αποστολή νετρονίου')), readout);
 }

@@ -7,8 +7,8 @@ import { frame } from './frame.js';
 const Z0 = 40; // km (ύψος αρχής του σχήματος)
 const COMP = {
   h: { name: 'Αδρονική συνιστώσα', col: '#ffb04a', txt: 'νετρόνια, πρωτόνια και πυρηνικά θραύσματα από διαδοχικές πυρηνικές αλληλεπιδράσεις' },
-  e: { name: 'Ηλεκτρομαγνητική συνιστώσα', col: '#62d6e8', txt: 'ακτίνες γ και ηλεκτρόνια/ποζιτρόνια που πολλαπλασιάζονται και μετά εξασθενούν' },
-  m: { name: 'Μιονική συνιστώσα', col: '#e9eff7', txt: 'μιόνια από διασπάσεις πιονίων στον ανώτερο καταιγισμό, τόσο διεισδυτικά ώστε πολλά φτάνουν στο έδαφος' },
+  e: { name: 'Ηλεκτρομαγνητική συνιστώσα', col: '#62d6e8', txt: 'ακτίνες γ, ηλεκτρόνια και ποζιτρόνια, που πολλαπλασιάζονται και στη συνέχεια εξασθενούν' },
+  m: { name: 'Μιονική συνιστώσα', col: '#e9eff7', txt: 'μιόνια από τη διάσπαση πιονίων στα ανώτερα στρώματα, τόσο διεισδυτικά ώστε πολλά φτάνουν στο έδαφος' },
 };
 
 export default function create() {
@@ -16,10 +16,10 @@ export default function create() {
   const on = { h: true, e: true, m: true };
   let segs = [], parts = [], tStart = -99, tNow = 0;
   const counts = { h: 0, e: 0, m: 0, ground: 0 };
-  const readout = h('div', { class: 'readout', 'aria-live': 'polite' }, 'Πάτα «Εκτόξευση πρωτεύοντος» για να δεις πώς ένα κοσμικό σωματίδιο προκαλεί καταιγισμό δευτερογενών.');
+  const readout = h('div', { class: 'readout', 'aria-live': 'polite' }, 'Επιλέξτε «Εκτόξευση πρωτογενούς» για να εμφανιστεί ο καταιγισμός δευτερογενών σωματιδίων που προκαλεί ένα κοσμικό σωματίδιο.');
 
   function launch() {
-    readout.innerHTML = '<span class="big">Καταιγισμός σε εξέλιξη</span>Κάθε εκτόξευση δίνει διαφορετικό αποτέλεσμα. Ενεργοποίησε ή κρύψε συνιστώσες για να δεις τον ρόλο της καθεμιάς.';
+    readout.innerHTML = '<span class="big">Καταιγισμός σε εξέλιξη</span>Κάθε εκτόξευση δίνει διαφορετικό αποτέλεσμα. Οι συνιστώσες μπορούν να εμφανιστούν ή να αποκρυφτούν, ώστε να φανεί ο ρόλος της καθεμιάς.';
     segs = []; parts = []; counts.h = counts.e = counts.m = counts.ground = 0;
     const { w } = loop.size();
     parts.push({ x: w * 0.5 + rand(-40, 40), z: Z0, th: rand(-0.08, 0.08), E: 1, type: 'h', v: 12, primary: true, first: rand(27, 34) });
@@ -94,14 +94,14 @@ export default function create() {
     // Πρωτεύον
     for (const p of parts) if (p.primary) { c.fillStyle = '#fff'; c.shadowColor = '#fff'; c.shadowBlur = 12; c.beginPath(); c.arc(p.x, Y(p.z), 4, 0, 7); c.fill(); c.shadowBlur = 0; }
     c.fillStyle = '#9aaabd'; c.textAlign = 'center';
-    if (!segs.length) c.fillText('Πρωτεύον κοσμικό σωματίδιο (π.χ. πρωτόνιο GCR) ↓', w / 2, 24);
+    if (!segs.length) c.fillText('Πρωτογενές κοσμικό σωματίδιο (π.χ. πρωτόνιο GCR) ↓', w / 2, 24);
     if (counts.ground) { c.fillStyle = '#e9eff7'; c.textAlign = 'right'; c.fillText(`στο έδαφος: ${counts.m} μιόνια · ${counts.h + counts.e} άλλα`, w - 60, H - 14); }
   });
 
-  const launchBtn = h('button', { class: 'btn', type: 'button', onclick: launch }, 'Εκτόξευση πρωτεύοντος');
+  const launchBtn = h('button', { class: 'btn', type: 'button', onclick: launch }, 'Εκτόξευση πρωτογενούς');
   const tg = Object.entries(COMP).map(([k, v]) => h('button', { class: 'chip', type: 'button', 'aria-pressed': 'true', style: { '--sw': v.col },
     onclick: (e) => { on[k] = !on[k]; e.currentTarget.setAttribute('aria-pressed', String(on[k])); readout.innerHTML = `<span class="big">${v.name}</span>${v.txt}.`; } }, h('span', { class: 'sw' }), v.name));
-  return frame({ title: 'Η ατμόσφαιρα ως μετασχηματιστής ακτινοβολίας', key: 'Προσομοίωση',
-    caption: 'Σχηματική, ποιοτική προσομοίωση. Κάθε εκτόξευση δίνει διαφορετικό αποτέλεσμα. Οι τρεις συνιστώσες ενεργοποιούνται ή κρύβονται ξεχωριστά. Οι κίτρινες και μπλε ζώνες δείχνουν περιοχές αναφοράς του μαθήματος και όχι το αποτέλεσμα της προσομοίωσης.' },
+  return frame({ title: 'Ο ατμοσφαιρικός καταιγισμός', key: 'Προσομοίωση',
+    caption: 'Σχηματική, ποιοτική προσομοίωση. Κάθε εκτόξευση δίνει διαφορετικό αποτέλεσμα. Οι τρεις συνιστώσες ενεργοποιούνται ή κρύβονται ξεχωριστά. Οι κίτρινες και οι μπλε ζώνες δείχνουν περιοχές αναφοράς από το [1] και όχι αποτέλεσμα της προσομοίωσης.' },
     canvas, h('div', { class: 'row' }, launchBtn, tg), readout);
 }

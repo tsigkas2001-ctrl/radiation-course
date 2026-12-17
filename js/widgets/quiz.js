@@ -22,7 +22,7 @@ export default function create(props, ctx) {
     const why = h('div', { class: 'why', hidden: true });
     const foot = h('div', { class: 'quiz-foot' });
     const next = h('button', { class: 'btn', type: 'button', hidden: true, onclick: () => { i++; i < questions.length ? ask() : finish(); } },
-      i < questions.length - 1 ? 'Επόμενη ερώτηση' : 'Δες το αποτέλεσμα');
+      i < questions.length - 1 ? 'Επόμενη ερώτηση' : 'Αποτέλεσμα');
     const opts = h('div', { class: 'opts', role: 'group', 'aria-label': 'Επιλογές' });
     q.opts.forEach((o, k) => {
       const b = h('button', { class: 'opt', type: 'button', onclick: () => {
@@ -31,7 +31,7 @@ export default function create(props, ctx) {
         [...opts.children].forEach((x, j) => { x.disabled = true; if (j === q.a) x.classList.add('ok'); });
         if (!right) b.classList.add('bad');
         why.hidden = false; why.className = 'why ' + (right ? 'ok' : 'bad');
-        why.innerHTML = `<b>${right ? 'Σωστά.' : 'Όχι ακριβώς.'}</b> ${q.why}`;
+        why.innerHTML = `<b>${right ? 'Σωστά.' : 'Λανθασμένη απάντηση.'}</b> ${q.why}`;
         next.hidden = false; next.focus({ preventScroll: true });
         paintDots();
       } }, h('span', { class: 'k' }, String.fromCharCode(945 + k)), h('span', { html: o }));
@@ -47,11 +47,11 @@ export default function create(props, ctx) {
     store.mark(ctx.id);
     i = questions.length; paintDots();
     const pct = Math.round((score / questions.length) * 100);
-    const msg = pct === 100 ? 'Άριστα.' : pct >= 60 ? 'Πολύ καλά. Αξίζει μια ματιά στις εξηγήσεις των λαθών.' : 'Ξαναδιάβασε την υποενότητα και δοκίμασε πάλι.';
+    const msg = pct === 100 ? 'Άριστα.' : pct >= 60 ? 'Πολύ καλά. Συνιστάται η μελέτη των εξηγήσεων για τις λανθασμένες απαντήσεις.' : 'Συνιστάται η επανάληψη της υποενότητας και νέα προσπάθεια.';
     body.replaceChildren(h('div', { class: 'score' },
       h('div', { class: 'big' }, String(score), h('small', null, ` / ${questions.length}`)),
       h('div', null, msg),
-      h('button', { class: 'btn line', type: 'button', onclick: () => { i = 0; score = 0; results = []; ask(); } }, 'Ξαναπροσπάθησε')));
+      h('button', { class: 'btn line', type: 'button', onclick: () => { i = 0; score = 0; results = []; ask(); } }, 'Νέα προσπάθεια')));
   }
 
   const b = best();

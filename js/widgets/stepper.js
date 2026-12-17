@@ -12,7 +12,7 @@ export default function create(props, ctx) {
     list.replaceChildren(...steps.map((st, i) => {
       const next = i < steps.length - 1
         ? h('button', { class: 'btn small', type: 'button', style: { marginTop: '10px' }, onclick: () => go(i + 1) }, 'Επόμενο βήμα')
-        : h('span', { class: 'status ok', style: { display: 'block', marginTop: '10px' } }, 'Έτοιμη προδιαγραφή: οι αναλυτές επιδράσεων μπορούν να την αξιοποιήσουν.');
+        : h('span', { class: 'status ok', style: { display: 'block', marginTop: '10px' } }, 'Η προδιαγραφή είναι πλήρης και μπορεί να χρησιμοποιηθεί στην ανάλυση επιδράσεων.');
       return h('div', { class: 'step' + (i === cur ? ' on' : '') + (visited.has(i) && i !== cur ? ' done' : '') },
         h('div', { class: 'n' }, visited.has(i) && i !== cur ? '✓' : String(i + 1)),
         h('div', null, h('button', { class: 'title', type: 'button', onclick: () => go(i), 'aria-expanded': String(i === cur) }, st.title),
